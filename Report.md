@@ -138,4 +138,4 @@ Natural next steps are to look at each country year by year instead of only firs
 
 ## Use of AI tools
 
-I used Claude to help debug data-collection and analysis code from course Chapters. I ran all requests and analysis myself, checked every number against my notebooks. I also used AI to explain parts of code that confused me throughout the process aswell as difficult api storage. Aswell as help with writing this report in markdown format.
+I used Claude to help debug data-collection and analysis code from course Chapters. I also used AI to explain parts of code that confused me throughout the process aswell as difficult api errors. Aswell as help with writing this report in markdown format.
