@@ -87,14 +87,4 @@ No sign that WTE crowded out recycling overall. Recycling rose in 25 of 27 count
 Possible plateau among heavy incinerators. Countries already burning 30%+ of their waste in 2005 raised recycling by +6 points versus +22 for the rest, and Sweden's recycling fell. Since these countries also started with three times the recycling, this may reflect a ceiling rather than lock-in.
 Limitations: 27 countries is a small sample; correlation does not show cause; 19 countries have at least one break in series; and in a few country-years the shares fall well below or above 100% (59.7%–116.3%).
 
-## Full write-up in report.md.
 
-
-## Proposal
-
-The project proposal is in proposal.md.
-
-
-## Data source and license
-
-Data © European Union, Eurostat, reused under the [Eurostat copyright and licence policy](https://ec.europa.eu/eurostat/about-us/policies/copyright).
