@@ -4,6 +4,10 @@
 
 ## Introduction
 
+Last semester when I was abroad in Copenhagen Denmark, I took a waste management course. at the time I did not know much on the subject especially the extent of how seriously Denmark and the rest of Europe was taking this issue. Due to this course and the rest of my time abroad it inspired me to not only take an Environment Business minor track but also work at a startup in southern California working on early-stage Waste to Energy development.
+
+Over the summer I worked at a startup called Waste Conversion Technology which was a small business working hard to get their vision of a greener America off the grown. The goal is to build and operate a waste conversion incineration plant in Los Angeles County. These new technologies have been implemented in other parts of the world such as Denmark, Sweden, Italy, Japan, and Saudi Arabia just to list a few. I chose to compare waste data throughout the EU because I wanted to build on a real-world example that I have experiences within the workplace and to demonstrate my web data skills learned throughout this semester. 
+
 When a city or state decides what to do with its trash, the choice usually comes down to three options: bury it in a landfill, recycle or compost it, or burn it. Burning waste in a modern plant that captures the heat to make electricity or district heating is called waste-to-energy (WTE). Supporters say WTE keeps waste out of landfills, cuts methane emissions and produces local energy. Critics say incinerators need a steady supply of waste to pay for themselves, which can "lock in" burning and discourage recycling.
 
 The European Union is a good place to test these claims. Over the last two decades EU rules have pushed member states to stop landfilling, but countries took very different paths. Some, like Denmark and Sweden, already burned half their waste in 2005. Others, like Lithuania and Estonia, built WTE capacity from almost nothing. Others still landfill most of their waste today.
@@ -24,16 +28,7 @@ The main source is Eurostat's dataset *Municipal waste by waste management opera
 
 I collected the data through Eurostat's public Statistics API (`https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_wasmun`), which returns JSON and needs no key. I requested the 27 EU member states for seven waste operations, in kilograms per person:
 
-| Code | Meaning |
-|---|---|
-| `GEN` | Waste generated |
-| `DSP_L_OTH` | Landfill and other disposal |
-| `RCV_E` | Energy recovery (waste-to-energy, R1) |
-| `DSP_I` | Incineration without energy recovery (D10) |
-| `RCY` | Recycling, total |
-| `RCY_M` | Recycling, material |
-| `RCY_C_D` | Recycling, composting and digestion |
-
+GEN stands for waste generated, DSP_L_OTH for landfill and other disposal, RCV_E for energy recovery (waste-to-energy, R1), DSP_I for incineration without energy recovery (D10), RCY for total recycling, RCY_M for material recycling, and RCY_C_D for recycling through composting and digestion.
 The final table has 3,591 rows (27 countries × 7 operations × 19 years). Only 38 values (1.1%) are missing, mostly Ireland (2013 and 2015), Croatia (2005–2006), Denmark (2010) and the Netherlands' energy recovery for 2005–2007.
 
 ### Waste shipments (`env_wasship`)
@@ -44,17 +39,17 @@ The second source is Eurostat's *Transboundary shipments of notified waste* (`en
 
 ### Collection
 
-Before collecting anything I checked Eurostat's `robots.txt` (Chapter 2). It returned status 200, `can_fetch` allowed the API address, and no crawl delay was set. Following the course's practices, every request sent a User-Agent that identified me and my course, and I paused one second between requests.
+Before collecting anything I checked Eurostat's `robots.txt`. It returned status 200, `can_fetch` allowed the API address, and no crawl delay was set. Every request sent a User-Agent that identified me and my course, and I paused one second between requests. The Eurostat website was very lenient with data use because they want to encourage students like me to make studies to spread the word about their environmental cause.
 
 I made one request per country and operation (189 requests for `env_wasmun`) and one per country and flow (54 requests for `env_wasship`). All 243 requests succeeded. I saved every raw response to a JSON file so the analysis never has to download the data again (Chapter 7).
 
 ### Parsing
 
-Eurostat returns data in JSON-stat, a nested format where the numbers sit in a `value` dictionary keyed by position, and the meaning of each position is stored separately under `dimension`. I explored the structure one level at a time, printing `.keys()` at each level, as Chapter 4 teaches. Because each request fixed everything except the year, each position in `value` corresponds to one year. I used the time dimension's index to match values to years, built a list of dictionaries and converted it into a pandas DataFrame (Chapter 4's pipeline).
+Eurostat returns data in JSON-stat, a nested format where the numbers sit in a `value` dictionary keyed by position, and the meaning of each position is stored separately under `dimension`. I explored the structure one level at a time, printing `.keys()` at each level, as Chapter 4 teaches. Because each request fixed everything except the year, each position in `value` corresponds to one year. I used the time dimension's index to match values to years, built a list of dictionaries and converted it into a pandas DataFrame.
 
 ### Cleaning and data quality
 
-Eurostat attaches quality flags to some values: estimated (`e`), provisional (`p`), imputed by Eurostat (`i`) and break in series (`b`). Between 2005 and 2023 my data hold 262 estimates, 95 breaks, 56 imputed values, 21 provisional values and 15 values that are both a break and an estimate. A break means a country changed how it measures that year. Breaks matter here because many countries changed how they count recycling around 2020 under new EU rules. In total, 19 of 27 countries have at least one break in landfill, energy recovery, incineration or recycling. I attached the flags to every value and saved a flagged version of the data.
+Eurostat attaches quality flags to some values: estimated (`e`), provisional (`p`), imputed by Eurostat (`i`) and break in series (`b`). Between 2005 and 2023 my data hold 262 estimates, 95 breaks, 56 imputed values, 21 provisional values and 15 values that are both a break and an estimate. A break means a country changed how it measures that year. Breaks matter here because many countries changed how they count recycling around 2020 under new EU rules. In total, 19 of 27 countries have at least one break in landfill, energy recovery, incineration or recycling. I believe a break is a good thing meaning a country is making an improvement to their system. 
 
 ### Shares
 
