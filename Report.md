@@ -82,10 +82,6 @@ Progress is uneven. By 2023, 11 of the 26 countries with data were at or below t
 
 ### Incineration replaced landfilling
 
-![Scatter plots of change in incineration vs. change in landfill and recycling](figures/fig1_incineration_vs_landfill_recycling.png)
-
-*Figure 1. Across the EU-27 from 2005 to 2023, countries that burned more of their waste cut landfilling the most (r = −0.74), but incineration growth had no clear relationship with recycling change (r = 0.09).*
-
 Countries that expanded incineration cut landfilling the most. The correlation between the change in total incineration and the change in landfilling is **−0.74**. The clearest cases are the four countries that built WTE almost from scratch: Finland, Estonia, Ireland and Lithuania each added more than 40 points of incineration and cut landfilling by 46 to 83 points. Lithuania went from landfilling 91% of its waste to under 8%.
 
 Using energy recovery alone instead of total incineration gives a weaker correlation (−0.57; Spearman −0.41), because relabeling in Germany and the Netherlands adds "WTE growth" that did not replace any landfilling. This confirms my expectation from Copenhagen.
